@@ -1,0 +1,278 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.scan-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 35px 25px;
+  background: #fff8ee;
+  color: #43352a;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* HEADER */
+
+.scan-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f5a45f, #dc702b);
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.scan-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #d97732;
+}
+
+.scan-header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #a08e7e;
+}
+
+
+/* MAIN CARD */
+
+.scan-card {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #f1e4d6;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(90, 60, 30, 0.05);
+  text-align: center;
+}
+
+.scan-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  background: #fff0df;
+  color: #d97732;
+  font-size: 45px;
+}
+
+.scan-card h2 {
+  margin: 0;
+  font-size: 25px;
+  color: #43352a;
+}
+
+.scan-description {
+  margin: 12px 0 30px;
+  font-size: 14px;
+  color: #a08e7e;
+  line-height: 1.6;
+}
+
+
+/* CAMERA */
+
+.camera-section h3,
+.code-section h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #43352a;
+}
+
+.camera-section p,
+.code-section p {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: #a08e7e;
+  line-height: 1.6;
+}
+
+.scanner-box {
+  width: 100%;
+  max-width: 400px;
+  min-height: 250px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #f0d7bd;
+  border-radius: 18px;
+  background: #211d19;
+}
+
+.scanner-box zxing-scanner {
+  display: block;
+  width: 100%;
+}
+
+.camera-status {
+  margin-top: 18px;
+  color: #42925b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* DESKTOP CODE ENTRY */
+
+.code-section {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.code-section form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.code-section label {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #6d5745;
+}
+
+.code-section input {
+  width: 100%;
+  height: 50px;
+  padding: 0 15px;
+  border: 1px solid #e9d8c6;
+  border-radius: 12px;
+  background: #fffaf5;
+  color: #43352a;
+  font-size: 15px;
+  outline: none;
+}
+
+.code-section input:focus {
+  border-color: #df7935;
+  box-shadow: 0 0 0 3px rgba(223, 121, 53, 0.12);
+}
+
+.code-section button {
+  height: 50px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #df7935;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.code-section button:hover {
+  background: #c96322;
+}
+
+
+/* ERROR */
+
+.error-message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #d65343;
+  font-size: 13px;
+}
+
+
+/* FOOTER */
+
+.scan-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid #f2e6da;
+  color: #b4a292;
+  font-size: 11px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .scan-page {
+    padding: 20px 14px;
+  }
+
+  .scan-header {
+    margin-bottom: 25px;
+  }
+
+  .scan-card {
+    padding: 25px 17px;
+    border-radius: 19px;
+  }
+
+  .scan-card h2 {
+    font-size: 21px;
+  }
+
+  .scan-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 38px;
+  }
+
+  .scanner-box {
+    min-height: 220px;
+  }
+
+  .scan-footer {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.back-btn {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  border: 1px solid #f1e4d6;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #d97732;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #fff0df;
+  transform: translateX(-2px);
+}
+
+.scan-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 35px;
+}

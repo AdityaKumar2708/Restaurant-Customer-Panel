@@ -1,0 +1,117 @@
+
+<div class="scan-page">
+
+  <!-- HEADER -->
+
+  <div class="scan-header">
+
+    <button
+      class="back-btn"
+      (click)="goBack()"
+      aria-label="Go back">
+      ←
+    </button>
+
+    <div class="brand-icon">F</div>
+
+    <div>
+      <h1>FoodHub</h1>
+      <p>Scan your table to start ordering</p>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN CARD -->
+
+  <div class="scan-card">
+
+    <div class="scan-icon">
+      ⌗
+    </div>
+
+    <h2>Welcome to FoodHub</h2>
+
+    <p class="scan-description">
+      Connect to your table and explore our delicious menu.
+    </p>
+
+
+    <!-- MOBILE CAMERA -->
+
+    <div class="camera-section" *ngIf="isMobile">
+
+      <h3>Scan Table QR Code</h3>
+
+      <p>
+        Point your camera towards the QR code placed on your table.
+      </p>
+
+      <div class="scanner-box">
+
+        <zxing-scanner
+          *ngIf="cameraEnabled"
+          [formats]="allowedFormats"
+          (scanSuccess)="onScanSuccess($event)">
+        </zxing-scanner>
+
+      </div>
+
+      <div class="camera-status">
+        Camera scanning enabled
+      </div>
+
+    </div>
+
+
+    <!-- DESKTOP CODE ENTRY -->
+
+    <div class="code-section" *ngIf="!isMobile">
+
+      <h3>Enter Your Table Code</h3>
+
+      <p>
+        Using a laptop or desktop? Enter the code printed on your table.
+      </p>
+
+      <form (ngSubmit)="verifyTableCode()">
+
+        <label for="tableCode">
+          Table Code
+        </label>
+
+        <input
+          id="tableCode"
+          type="text"
+          name="tableCode"
+          [(ngModel)]="tableCode"
+          placeholder="Example: TABLE-05"
+          autocomplete="off"
+          required>
+
+        <button type="submit">
+          Continue to Menu →
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    <div class="error-message" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="scan-footer">
+      <span>Secure Table Connection</span>
+      <span>FoodHub © 2026</span>
+    </div>
+
+  </div>
+
+</div>

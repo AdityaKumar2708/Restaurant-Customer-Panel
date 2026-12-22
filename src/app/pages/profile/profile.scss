@@ -1,0 +1,891 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #fff8ee;
+  color: #3b3028;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* =========================================
+   TOP HEADER
+========================================= */
+
+.profile-topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #f0dfcd;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #d97732;
+  font-size: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #fff0df;
+  transform: translateX(-3px);
+}
+
+.page-title {
+  flex: 1;
+}
+
+.page-title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #392c22;
+}
+
+.page-title p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #958477;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f5a45f, #dc702b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(217, 119, 50, 0.2);
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.profile-container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   USER PROFILE CARD
+========================================= */
+
+.user-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #f1e5d8;
+  border-radius: 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 5px 20px rgba(90, 60, 30, 0.04);
+}
+
+.user-avatar {
+  width: 75px;
+  height: 75px;
+  min-width: 75px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f6b477, #dc762e);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-details h2 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  font-weight: 700;
+  color: #392c22;
+}
+
+.user-details p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #948477;
+  overflow-wrap: anywhere;
+}
+
+.user-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #fff0df;
+  color: #c86d2d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.login-btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #df7935;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.login-btn:hover {
+  background: #c96322;
+}
+
+
+/* =========================================
+   PROFILE SECTIONS
+========================================= */
+
+.profile-section {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #f1e5d8;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 20px rgba(90, 60, 30, 0.035);
+}
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #392c22;
+}
+
+.section-heading p {
+  margin: 7px 0 0;
+  color: #a08e7e;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   PROFILE MENU ITEM
+========================================= */
+
+.profile-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 15px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #fffaf5;
+  text-align: left;
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+.profile-menu-item:hover {
+  background: #fff1e3;
+  border-color: #f4d6b9;
+  transform: translateY(-1px);
+}
+
+.menu-icon {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.dark-icon {
+  background: #f1e8ff;
+  color: #8756c5;
+}
+
+.payment-icon {
+  background: #e2f5e8;
+  color: #299253;
+}
+
+.orders-icon {
+  background: #e6f0ff;
+  color: #467dc7;
+}
+
+.collection-icon {
+  background: #ffe9ef;
+  color: #d75b85;
+}
+
+.about-icon {
+  background: #e5f6f5;
+  color: #278e88;
+}
+
+.settings-icon {
+  background: #fff0d9;
+  color: #c7832c;
+}
+
+.logout-icon {
+  background: #ffe8e4;
+  color: #d65343;
+}
+
+.menu-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-content h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #43352a;
+}
+
+.menu-content p {
+  margin: 0;
+  font-size: 12px;
+  color: #9b8a7b;
+  line-height: 1.5;
+}
+
+.menu-arrow {
+  font-size: 28px;
+  color: #b4a292;
+  line-height: 1;
+}
+
+.logout-item:hover {
+  background: #fff0ed;
+  border-color: #f7d2cb;
+}
+
+
+/* =========================================
+   DARK MODE TOGGLE
+========================================= */
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  min-width: 48px;
+  height: 27px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: #d8cfc6;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: #dc7935;
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(21px);
+}
+
+
+/* =========================================
+   PAYMENT OPTIONS
+========================================= */
+
+.payment-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid #f1e4d6;
+  border-radius: 15px;
+  background: #fffaf5;
+  transition: all 0.2s ease;
+}
+
+.payment-option:hover {
+  border-color: #edc39f;
+  background: #fff4e8;
+}
+
+.payment-option-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffead6;
+  border-radius: 12px;
+  color: #d97732;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.payment-option h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #43352a;
+}
+
+.payment-option p {
+  margin: 0;
+  font-size: 11px;
+  color: #a08e7e;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   SAVED PAYMENT SECTION
+========================================= */
+
+.saved-payment-section {
+  margin-top: 25px;
+}
+
+.subsection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.subsection-heading h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #43352a;
+}
+
+.text-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #fff0df;
+  color: #ce702e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  background: #ffe4ca;
+}
+
+.saved-card,
+.saved-upi {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px;
+  border: 1px solid #f1e5d8;
+  border-radius: 14px;
+  background: #fffaf5;
+  margin-bottom: 12px;
+}
+
+.card-icon,
+.upi-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #ffead6;
+  color: #d97732;
+  font-size: 23px;
+}
+
+.saved-card-info,
+.saved-upi > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-card-info strong,
+.saved-upi strong {
+  display: block;
+  color: #43352a;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.saved-card-info small,
+.saved-upi small {
+  display: block;
+  margin-top: 6px;
+  color: #a08e7e;
+  font-size: 12px;
+}
+
+.remove-btn {
+  padding: 8px 12px;
+  border: 1px solid #f3d3cc;
+  border-radius: 9px;
+  background: #fff0ed;
+  color: #d65343;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: #ffe0da;
+}
+
+.empty-message {
+  padding: 18px;
+  border: 1px dashed #e9d9c9;
+  border-radius: 12px;
+  text-align: center;
+  color: #a08e7e;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   PAYMENT FORMS
+========================================= */
+
+.payment-form {
+  padding: 22px;
+  margin-top: 20px;
+  border: 1px solid #f1e2d2;
+  border-radius: 16px;
+  background: #fffaf5;
+}
+
+.payment-form h3 {
+  margin: 0 0 20px;
+  color: #43352a;
+  font-size: 17px;
+}
+
+.payment-form label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6d5745;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #e9d8c6;
+  border-radius: 11px;
+  outline: none;
+  background: #ffffff;
+  color: #43352a;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-form input:focus,
+.payment-form select:focus {
+  border-color: #df7935;
+  box-shadow: 0 0 0 3px rgba(223, 121, 53, 0.12);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #df7935;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.primary-btn:hover {
+  background: #c96322;
+}
+
+
+/* =========================================
+   PROFILE FOOTER
+========================================= */
+
+.profile-footer {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #43352a;
+  font-size: 17px;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #df7935;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.profile-footer p {
+  margin: 0 0 8px;
+  color: #9b8a7b;
+  font-size: 13px;
+}
+
+.profile-footer small {
+  color: #b4a292;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.profile-page.dark-theme {
+  background: #181614;
+  color: #f4e9df;
+}
+
+.profile-page.dark-theme .page-title h1,
+.profile-page.dark-theme .user-details h2,
+.profile-page.dark-theme .section-heading h2,
+.profile-page.dark-theme .menu-content h3,
+.profile-page.dark-theme .payment-option h3,
+.profile-page.dark-theme .subsection-heading h3,
+.profile-page.dark-theme .payment-form h3,
+.profile-page.dark-theme .saved-card-info strong,
+.profile-page.dark-theme .saved-upi strong,
+.profile-page.dark-theme .footer-brand {
+  color: #f4e9df;
+}
+
+.profile-page.dark-theme .user-profile-card,
+.profile-page.dark-theme .profile-section {
+  background: #24211e;
+  border-color: #39332d;
+}
+
+.profile-page.dark-theme .back-btn {
+  background: #2b2723;
+  border-color: #413a33;
+  color: #f3a365;
+}
+
+.profile-page.dark-theme .profile-menu-item,
+.profile-page.dark-theme .payment-option,
+.profile-page.dark-theme .saved-card,
+.profile-page.dark-theme .saved-upi,
+.profile-page.dark-theme .payment-form {
+  background: #2b2723;
+  border-color: #39332d;
+}
+
+.profile-page.dark-theme .profile-menu-item:hover,
+.profile-page.dark-theme .payment-option:hover {
+  background: #352d26;
+  border-color: #80512f;
+}
+
+.profile-page.dark-theme .menu-content p,
+.profile-page.dark-theme .payment-option p,
+.profile-page.dark-theme .section-heading p,
+.profile-page.dark-theme .user-details p,
+.profile-page.dark-theme .profile-footer p {
+  color: #b9a99a;
+}
+
+.profile-page.dark-theme .payment-form input,
+.profile-page.dark-theme .payment-form select {
+  background: #1d1a17;
+  border-color: #494036;
+  color: #f4e9df;
+}
+
+.profile-page.dark-theme .payment-form label {
+  color: #d6c1ad;
+}
+
+.profile-page.dark-theme .empty-message {
+  border-color: #494036;
+  color: #b9a99a;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .profile-page {
+    padding: 25px;
+  }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-option {
+    padding: 15px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .profile-page {
+    padding: 18px 14px;
+  }
+
+  .profile-topbar {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .back-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    font-size: 22px;
+  }
+
+  .page-title h1 {
+    font-size: 22px;
+  }
+
+  .page-title p {
+    font-size: 11px;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    font-size: 21px;
+  }
+
+  .user-profile-card {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .user-avatar {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    font-size: 25px;
+  }
+
+  .user-details h2 {
+    font-size: 19px;
+  }
+
+  .user-details p {
+    font-size: 12px;
+  }
+
+  .login-btn {
+    width: 100%;
+  }
+
+  .profile-section {
+    padding: 18px 14px;
+    border-radius: 17px;
+    margin-bottom: 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .profile-menu-item {
+    gap: 12px;
+    padding: 13px 10px;
+    border-radius: 13px;
+  }
+
+  .menu-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+
+  .menu-content h3 {
+    font-size: 13px;
+  }
+
+  .menu-content p {
+    font-size: 11px;
+  }
+
+  .menu-arrow {
+    font-size: 24px;
+  }
+
+  .payment-option {
+    gap: 12px;
+    padding: 13px;
+  }
+
+  .payment-option h3 {
+    font-size: 13px;
+  }
+
+  .payment-option p {
+    font-size: 10px;
+  }
+
+  .saved-card,
+  .saved-upi {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .saved-card-info,
+  .saved-upi > div:nth-child(2) {
+    flex: 1;
+  }
+
+  .remove-btn {
+    margin-left: auto;
+  }
+
+  .payment-form {
+    padding: 16px;
+  }
+
+  .payment-form input,
+  .payment-form select {
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .profile-footer {
+    padding: 25px 10px;
+  }
+}
+
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .profile-page {
+    padding: 14px 10px;
+  }
+
+  .page-title h1 {
+    font-size: 19px;
+  }
+
+  .page-title p {
+    font-size: 10px;
+  }
+
+  .user-profile-card {
+    padding: 15px;
+  }
+
+  .profile-section {
+    padding: 15px 10px;
+  }
+
+  .menu-content p {
+    font-size: 10px;
+  }
+}

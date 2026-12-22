@@ -1,0 +1,230 @@
+
+<div class="menu-page">
+
+  <!-- Header -->
+  <header class="menu-header">
+    <button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <span class="back-arrow">←</span>
+    </button>
+
+    <div class="header-title">
+      <h1>Our Menu</h1>
+      <p>Discover something delicious</p>
+    </div>
+
+    <button class="header-cart" (click)="openCart()">
+      <span>🛒</span>
+      <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+    </button>
+  </header>
+
+  <!-- Search -->
+  <div class="menu-search">
+    <span class="search-icon">⌕</span>
+    <input
+      type="text"
+      [(ngModel)]="searchText"
+      placeholder="Search dishes, cuisines..."
+    />
+    <button *ngIf="searchText" class="clear-search" (click)="searchText = ''">
+      ×
+    </button>
+  </div>
+
+  <!-- Featured Section -->
+  <section class="featured-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">
+          {{ isLoggedIn ? 'YOUR FAVOURITES' : 'CUSTOMER FAVOURITES' }}
+        </span>
+
+        <h2>{{ featuredTitle }}</h2>
+        <p>{{ featuredSubtitle }}</p>
+      </div>
+    </div>
+
+    <div class="featured-list">
+
+      <article class="featured-card" *ngFor="let item of featuredItems">
+
+        <div class="featured-image" (click)="openItem(item)">
+          <img [src]="item.image" [alt]="item.name" />
+
+          <span class="best-badge" *ngIf="!isLoggedIn">
+            Bestseller
+          </span>
+        </div>
+
+        <div class="featured-content">
+
+          <span class="food-type" [class.nonveg]="!item.isVeg">
+            <span class="food-type-dot"></span>
+            {{ item.isVeg ? 'VEG' : 'NON-VEG' }}
+          </span>
+
+          <h3>{{ item.name }}</h3>
+          <p class="featured-description">{{ item.description }}</p>
+
+          <div class="featured-bottom">
+            <strong>₹{{ item.price }}</strong>
+
+            <button
+              class="add-btn"
+              *ngIf="getItemQuantity(item) === 0"
+              (click)="addToCart(item)">
+              ADD +
+            </button>
+
+            <div class="quantity-control" *ngIf="getItemQuantity(item) > 0">
+              <button (click)="decreaseQuantity(item)">−</button>
+              <span>{{ getItemQuantity(item) }}</span>
+              <button (click)="increaseQuantity(item)">+</button>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Full Menu -->
+  <section class="full-menu-section">
+
+    <div class="section-heading menu-heading">
+      <div>
+        <span class="section-tag">EXPLORE</span>
+        <h2>Full Menu</h2>
+        <p>Freshly prepared, just for you</p>
+      </div>
+
+      <span class="menu-count">{{ filteredItems.length }} items</span>
+    </div>
+
+    <!-- Category filters -->
+    <div class="category-list">
+      <button
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category"
+        (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    </div>
+
+    <!-- Food Items -->
+    <div class="food-grid">
+
+      <article class="food-card" *ngFor="let item of filteredItems">
+
+        <div class="food-image" (click)="openItem(item)">
+          <img [src]="item.image" [alt]="item.name" />
+
+          <span class="food-type image-food-type" [class.nonveg]="!item.isVeg">
+            <span class="food-type-dot"></span>
+          </span>
+
+          <span class="preparation-time">
+            {{ item.preparationTime }} min
+          </span>
+        </div>
+
+        <div class="food-content">
+
+          <h3 (click)="openItem(item)">{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+
+          <div class="food-bottom">
+            <strong>₹{{ item.price }}</strong>
+
+            <button
+              class="add-btn"
+              *ngIf="getItemQuantity(item) === 0"
+              (click)="addToCart(item)">
+              ADD +
+            </button>
+
+            <div class="quantity-control" *ngIf="getItemQuantity(item) > 0">
+              <button (click)="decreaseQuantity(item)">−</button>
+              <span>{{ getItemQuantity(item) }}</span>
+              <button (click)="increaseQuantity(item)">+</button>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-menu" *ngIf="filteredItems.length === 0">
+      <span>🍽️</span>
+      <h3>No dishes found</h3>
+      <p>Try searching something else or change the category.</p>
+      <button (click)="searchText = ''; selectedCategory = 'All'">
+        Clear Filters
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Fixed Cart Bar -->
+  <div class="cart-bottom-bar" *ngIf="cartCount > 0">
+
+    <div class="cart-summary">
+      <strong>{{ cartCount }} items</strong>
+      <span>₹{{ cartTotal }}</span>
+    </div>
+
+    <button (click)="openCart()">
+      View Cart <span>→</span>
+    </button>
+
+  </div>
+
+  <!-- Item Detail Popup -->
+  <div class="popup-overlay" *ngIf="showItemPopup" (click)="closeItemPopup()">
+
+    <div class="item-popup" *ngIf="selectedItem" (click)="$event.stopPropagation()">
+
+      <button class="popup-close" (click)="closeItemPopup()">×</button>
+
+      <img class="popup-image" [src]="selectedItem.image" [alt]="selectedItem.name" />
+
+      <div class="popup-content">
+
+        <span class="food-type" [class.nonveg]="!selectedItem.isVeg">
+          <span class="food-type-dot"></span>
+          {{ selectedItem.isVeg ? 'VEG' : 'NON-VEG' }}
+        </span>
+
+        <h2>{{ selectedItem.name }}</h2>
+        <p>{{ selectedItem.description }}</p>
+
+        <span class="popup-preparation">
+          Preparation time: {{ selectedItem.preparationTime }} minutes
+        </span>
+
+        <div class="popup-bottom">
+          <strong>₹{{ selectedItem.price }}</strong>
+
+          <button
+            class="add-btn"
+            *ngIf="getItemQuantity(selectedItem) === 0"
+            (click)="addToCart(selectedItem)">
+            Add to Cart
+          </button>
+
+          <div class="quantity-control" *ngIf="getItemQuantity(selectedItem) > 0">
+            <button (click)="decreaseQuantity(selectedItem)">−</button>
+            <span>{{ getItemQuantity(selectedItem) }}</span>
+            <button (click)="increaseQuantity(selectedItem)">+</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

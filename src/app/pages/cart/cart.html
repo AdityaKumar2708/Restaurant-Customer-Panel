@@ -1,0 +1,455 @@
+
+<div class="cart-page">
+
+  <!-- HEADER -->
+  <header class="cart-header">
+    <button class="icon-btn back-btn" (click)="goBack()" aria-label="Go back">
+      ←
+    </button>
+
+    <div class="header-title">
+      <h1>Your Cart</h1>
+      <span>{{ itemCount }} items added</span>
+    </div>
+
+    <button class="icon-btn share-btn" (click)="shareCart()" aria-label="Share cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+           stroke="currentColor" stroke-width="1.8">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <path d="M8.6 10.6 15.4 6.4M8.6 13.4 15.4 17.6"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="cart-content">
+
+    <!-- RESTAURANT INFO -->
+    <section class="restaurant-card">
+      <div class="restaurant-icon">🍴</div>
+
+      <div class="restaurant-info">
+        <h2>FoodHub</h2>
+        <p>Freshly prepared food</p>
+      </div>
+
+      <span class="restaurant-status">
+        <span></span>
+        Open
+      </span>
+    </section>
+
+    <!-- CART ITEMS -->
+    <section class="cart-section">
+
+      <div class="section-title">
+        <h2>Your items</h2>
+        <span>{{ itemCount }} items</span>
+      </div>
+
+      <div class="cart-item" *ngFor="let item of cartItems">
+
+        <div class="item-image">
+          <img [src]="item.image" [alt]="item.name" />
+        </div>
+
+        <div class="item-details">
+
+          <div class="item-name-row">
+            <span class="food-type" [class.nonveg]="item.type === 'nonveg'">
+              <span></span>
+            </span>
+
+            <h3>{{ item.name }}</h3>
+          </div>
+
+          <span class="item-variant">{{ item.variant }}</span>
+
+          <div class="item-price">
+            <strong>₹{{ item.price }}</strong>
+
+            <del *ngIf="item.originalPrice">
+              ₹{{ item.originalPrice }}
+            </del>
+          </div>
+
+          <div class="item-actions">
+            <button class="edit-btn" (click)="openEditPopup(item)">
+              ✎ Edit
+            </button>
+
+            <button class="remove-btn" (click)="removeItem(item)">
+              Remove
+            </button>
+          </div>
+
+        </div>
+
+        <div class="item-quantity">
+          <button (click)="decreaseQuantity(item)">−</button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="increaseQuantity(item)">+</button>
+        </div>
+
+      </div>
+
+      <!-- EMPTY CART -->
+      <div class="empty-cart" *ngIf="cartItems.length === 0">
+        <div class="empty-cart-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Add something delicious to get started.</p>
+
+        <button class="primary-btn" (click)="addMoreItems()">
+          Explore Menu
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ADD ORDER NOTE -->
+    <section class="note-card" (click)="openNotePopup()">
+
+      <div class="note-icon">✎</div>
+
+      <div class="note-info">
+        <h3>Add a cooking or order note</h3>
+        <p *ngIf="!orderNote">
+          Any special instructions for your order?
+        </p>
+        <p *ngIf="orderNote" class="saved-note">
+          {{ orderNote }}
+        </p>
+      </div>
+
+      <span class="note-arrow">›</span>
+
+    </section>
+
+    <!-- ADD MORE ITEMS -->
+    <section class="add-more-card" (click)="addMoreItems()">
+
+      <div class="add-more-icon">+</div>
+
+      <div>
+        <h3>Add more items</h3>
+        <p>Explore our menu and add more delicious food</p>
+      </div>
+
+      <span>›</span>
+
+    </section>
+
+    <!-- COUPONS -->
+    <section class="coupon-card">
+
+      <div class="coupon-heading">
+        <div class="coupon-icon">%</div>
+
+        <div>
+          <h2>Apply Coupon</h2>
+          <p>Save more on your order</p>
+        </div>
+      </div>
+
+      <div class="applied-coupon" *ngIf="appliedCoupon">
+
+        <div class="coupon-success">
+          <span class="coupon-check">✓</span>
+
+          <div>
+            <strong>{{ appliedCoupon.code }}</strong>
+            <p>{{ appliedCoupon.description }}</p>
+          </div>
+        </div>
+
+        <button class="remove-coupon" (click)="removeCoupon()">
+          Remove
+        </button>
+
+      </div>
+
+      <div class="coupon-input-row" *ngIf="!appliedCoupon">
+
+        <input
+          type="text"
+          placeholder="Enter coupon code"
+          [(ngModel)]="couponCode"
+        />
+
+        <button (click)="applyCoupon()">
+          Apply
+        </button>
+
+      </div>
+
+      <p class="coupon-message" *ngIf="couponMessage">
+        {{ couponMessage }}
+      </p>
+
+      <button
+        class="view-coupons-btn"
+        *ngIf="!appliedCoupon"
+        (click)="showCouponPopup = true"
+      >
+        View available offers →
+      </button>
+
+    </section>
+
+    <!-- BILL DETAILS -->
+    <section class="bill-card">
+
+      <div class="bill-heading">
+        <h2>Bill Details</h2>
+        <span>{{ itemCount }} items</span>
+      </div>
+
+      <div class="bill-row">
+        <span>Item total</span>
+        <span>₹{{ itemTotal }}</span>
+      </div>
+
+      <div class="bill-row discount-row" *ngIf="couponDiscount > 0">
+        <span>Coupon discount</span>
+        <span>-₹{{ couponDiscount }}</span>
+      </div>
+
+      <div class="bill-row">
+        <span>Packaging charge</span>
+        <span>₹{{ packagingCharge }}</span>
+      </div>
+
+      <div class="bill-row">
+        <span>Taxes</span>
+        <span>₹{{ taxes }}</span>
+      </div>
+
+      <div class="bill-divider"></div>
+
+      <div class="bill-total">
+        <strong>Grand Total</strong>
+        <strong>₹{{ grandTotal }}</strong>
+      </div>
+
+      <p class="bill-disclaimer">
+        Final charges may change based on restaurant pricing and applicable taxes.
+      </p>
+
+    </section>
+
+    <!-- BOTTOM SPACING -->
+    <div class="bottom-space"></div>
+
+  </main>
+
+  <!-- FIXED CHECKOUT BAR -->
+  <footer class="checkout-bar">
+
+    <div class="checkout-payment">
+
+      <span class="payment-label">PAYMENT METHOD</span>
+
+      <select [(ngModel)]="paymentMode">
+        <option *ngFor="let mode of paymentModes" [value]="mode">
+          {{ mode }}
+        </option>
+      </select>
+
+    </div>
+
+    <button
+      class="place-order-btn"
+      [disabled]="cartItems.length === 0"
+      (click)="placeOrder()"
+    >
+
+      <div class="place-order-price">
+        <strong>₹{{ grandTotal }}</strong>
+        <span>Total</span>
+      </div>
+
+      <span class="place-order-text">
+        Pay / Place Order →
+      </span>
+
+    </button>
+
+  </footer>
+
+  <!-- EDIT ITEM POPUP -->
+  <div
+    class="popup-overlay"
+    *ngIf="showEditPopup"
+    (click)="closeEditPopup()"
+  >
+
+    <div
+      class="popup-card edit-popup"
+      *ngIf="editingItem"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="popup-header">
+        <div>
+          <span class="popup-eyebrow">CUSTOMIZE ITEM</span>
+          <h2>{{ editingItem.name }}</h2>
+        </div>
+
+        <button class="popup-close" (click)="closeEditPopup()">
+          ×
+        </button>
+      </div>
+
+      <div class="edit-item-image">
+        <img [src]="editingItem.image" [alt]="editingItem.name" />
+      </div>
+
+      <div class="edit-field">
+        <label>Choose portion</label>
+
+        <div class="variant-options">
+          <button
+            [class.selected]="editVariant === 'Regular'"
+            (click)="editVariant = 'Regular'"
+          >
+            Regular
+          </button>
+
+          <button
+            [class.selected]="editVariant === 'Large'"
+            (click)="editVariant = 'Large'"
+          >
+            Large
+          </button>
+        </div>
+      </div>
+
+      <div class="edit-field">
+        <label>Quantity</label>
+
+        <div class="quantity-control">
+          <button
+            [disabled]="editQuantity <= 1"
+            (click)="editQuantity = editQuantity - 1"
+          >
+            −
+          </button>
+
+          <span>{{ editQuantity }}</span>
+
+          <button (click)="editQuantity = editQuantity + 1">
+            +
+          </button>
+        </div>
+      </div>
+
+      <div class="edit-field">
+        <label>Special instructions</label>
+
+        <textarea
+          rows="3"
+          placeholder="E.g. Less spicy, extra cheese..."
+          [(ngModel)]="editNote"
+        ></textarea>
+      </div>
+
+      <button class="popup-primary-btn" (click)="saveEdit()">
+        Save Changes
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ORDER NOTE POPUP -->
+  <div
+    class="popup-overlay"
+    *ngIf="showNotePopup"
+    (click)="showNotePopup = false"
+  >
+
+    <div
+      class="popup-card note-popup"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="popup-header">
+        <div>
+          <span class="popup-eyebrow">SPECIAL REQUEST</span>
+          <h2>Add a note</h2>
+        </div>
+
+        <button class="popup-close" (click)="showNotePopup = false">
+          ×
+        </button>
+      </div>
+
+      <p>Anything we should know while preparing your order?</p>
+
+      <textarea
+        rows="4"
+        placeholder="E.g. Please pack the sauces separately..."
+        [(ngModel)]="orderNote"
+      ></textarea>
+
+      <button class="popup-primary-btn" (click)="saveOrderNote()">
+        Save Note
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- COUPON POPUP -->
+  <div
+    class="popup-overlay"
+    *ngIf="showCouponPopup"
+    (click)="showCouponPopup = false"
+  >
+
+    <div
+      class="popup-card coupon-popup"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="popup-header">
+        <div>
+          <span class="popup-eyebrow">SPECIAL OFFERS</span>
+          <h2>Available Coupons</h2>
+        </div>
+
+        <button class="popup-close" (click)="showCouponPopup = false">
+          ×
+        </button>
+      </div>
+
+      <div class="coupon-list">
+
+        <div
+          class="coupon-option"
+          *ngFor="let coupon of availableCoupons"
+        >
+
+          <div class="coupon-option-info">
+            <strong>{{ coupon.code }}</strong>
+            <p>{{ coupon.description }}</p>
+            <small>Minimum order ₹{{ coupon.minOrder }}</small>
+          </div>
+
+          <button
+            [disabled]="itemTotal < coupon.minOrder"
+            (click)="selectCoupon(coupon)"
+          >
+            APPLY
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,156 @@
+
+<div class="profile-layout" [class.dark-mode]="darkMode">
+
+  <!-- MOBILE HEADER -->
+
+  <header class="mobile-header">
+
+    <button
+      class="menu-toggle"
+      (click)="toggleSidebar()">
+      ☰
+    </button>
+
+    <div class="mobile-brand">
+      <span class="brand-icon">F</span>
+      <span>FoodHub</span>
+    </div>
+
+  </header>
+
+
+  <!-- SIDEBAR OVERLAY FOR MOBILE -->
+
+  <div
+    class="sidebar-backdrop"
+    *ngIf="sidebarOpen"
+    (click)="toggleSidebar()">
+  </div>
+
+
+  <!-- SIDE NAV -->
+
+  <aside
+    class="side-nav"
+    [class.sidebar-open]="sidebarOpen">
+
+    <!-- BRAND -->
+
+    <div class="sidebar-brand">
+
+      <div class="brand-icon">F</div>
+
+      <div class="brand-info">
+        <h2>FoodHub</h2>
+        <p>Your food. Your experience.</p>
+      </div>
+
+    </div>
+
+
+    <!-- USER -->
+
+    <div class="sidebar-user">
+
+      <div class="user-avatar">
+        A
+      </div>
+
+      <div class="user-info">
+        <h3>Customer</h3>
+        <p>Welcome back!</p>
+      </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav-menu">
+
+      <p class="nav-heading">MAIN MENU</p>
+
+      <a
+        *ngFor="let item of menuItems"
+        class="nav-link"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="activeLink = item.title; sidebarOpen = false">
+
+        <span class="nav-icon">
+          {{ item.icon }}
+        </span>
+
+        <span class="nav-title">
+          {{ item.title }}
+        </span>
+
+        <span class="nav-arrow">›</span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- PREFERENCES -->
+
+    <div class="sidebar-preferences">
+
+      <p class="nav-heading">PREFERENCES</p>
+
+      <div class="preference-item">
+
+        <span class="nav-icon">☾</span>
+
+        <span class="nav-title">Dark Mode</span>
+
+        <label class="toggle-switch">
+
+          <input
+            type="checkbox"
+            [checked]="darkMode"
+            (change)="toggleDarkMode()">
+
+          <span class="toggle-slider"></span>
+
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="sidebar-footer">
+
+      <button
+        class="logout-btn"
+        (click)="logout()">
+
+        <span class="nav-icon">↪</span>
+
+        <span>Logout</span>
+
+      </button>
+
+      <div class="footer-brand">
+        <p>Made with care</p>
+        <small>FoodHub © 2026</small>
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main-content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

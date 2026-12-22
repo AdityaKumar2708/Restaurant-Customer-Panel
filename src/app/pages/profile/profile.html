@@ -1,0 +1,452 @@
+
+<!-- PROFILE PAGE -->
+
+<div class="profile-page" [class.dark-theme]="darkMode">
+
+  <!-- HEADER -->
+
+  <header class="profile-topbar">
+
+    <button
+      class="back-btn"
+      (click)="goBack()"
+      aria-label="Back to dashboard">
+      ←
+    </button>
+
+    <div class="page-title">
+      <h1>My Profile</h1>
+      <p>Manage your account and preferences</p>
+    </div>
+
+    <div class="brand-logo">
+      <span>F</span>
+    </div>
+
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="profile-container">
+
+    <!-- USER PROFILE CARD -->
+
+    <section class="user-profile-card">
+
+      <div class="user-avatar">
+        {{ isLoggedIn ? userName.charAt(0).toUpperCase() : 'G' }}
+      </div>
+
+      <div class="user-details">
+
+        <h2>
+          {{ isLoggedIn ? userName : 'Welcome, Guest!' }}
+        </h2>
+
+        <p>
+          {{ isLoggedIn ? userEmail : 'Login to access your account' }}
+        </p>
+
+        <span class="user-status">
+          {{ isLoggedIn ? 'FoodHub Member' : 'Guest Account' }}
+        </span>
+
+      </div>
+
+      <button
+        class="login-btn"
+        *ngIf="!isLoggedIn"
+        (click)="login()">
+        Login / Create Account →
+      </button>
+
+    </section>
+
+
+    <!-- PREFERENCES -->
+
+    <section class="profile-section">
+
+      <div class="section-heading">
+        <h2>Preferences</h2>
+        <p>Customize your FoodHub experience</p>
+      </div>
+
+
+      <!-- DARK MODE -->
+
+      <div class="profile-menu-item">
+
+        <div class="menu-icon dark-icon">☾</div>
+
+        <div class="menu-content">
+          <h3>Dark Mode</h3>
+          <p>Switch your app appearance</p>
+        </div>
+
+        <label class="toggle-switch">
+
+          <input
+            type="checkbox"
+            [checked]="darkMode"
+            (change)="toggleDarkMode()">
+
+          <span class="toggle-slider"></span>
+
+        </label>
+
+      </div>
+
+
+      <!-- PAYMENT MODES -->
+
+      <button
+        class="profile-menu-item"
+        (click)="showCardForm = !showCardForm">
+
+        <div class="menu-icon payment-icon">₹</div>
+
+        <div class="menu-content">
+          <h3>Payment Modes</h3>
+          <p>Manage saved cards, UPI and payment options</p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+    </section>
+
+
+    <!-- PAYMENT MANAGEMENT -->
+
+    <section class="profile-section payment-section">
+
+      <div class="section-heading">
+        <h2>Payment Methods</h2>
+        <p>Manage your preferred payment methods</p>
+      </div>
+
+
+      <!-- AVAILABLE PAYMENT OPTIONS -->
+
+      <div class="payment-options">
+
+        <div class="payment-option">
+          <span class="payment-option-icon">₹</span>
+          <div>
+            <h3>UPI</h3>
+            <p>Pay using your UPI app</p>
+          </div>
+        </div>
+
+        <div class="payment-option">
+          <span class="payment-option-icon">▤</span>
+          <div>
+            <h3>Credit / Debit Card</h3>
+            <p>Pay using your bank card</p>
+          </div>
+        </div>
+
+        <div class="payment-option">
+          <span class="payment-option-icon">▣</span>
+          <div>
+            <h3>Cash at Counter</h3>
+            <p>Pay directly at the restaurant counter</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- SAVED CARDS -->
+
+      <div class="saved-payment-section">
+
+        <div class="subsection-heading">
+          <h3>Saved Cards</h3>
+
+          <button
+            class="text-btn"
+            (click)="showCardForm = !showCardForm">
+            {{ showCardForm ? 'Close' : '+ Add Card' }}
+          </button>
+        </div>
+
+
+        <div
+          class="saved-card"
+          *ngFor="let card of savedCards">
+
+          <div class="card-icon">▤</div>
+
+          <div class="saved-card-info">
+            <strong>{{ card.type }} •••• {{ card.lastFour }}</strong>
+            <small>{{ card.holder }}</small>
+          </div>
+
+          <button
+            class="remove-btn"
+            (click)="removeCard(card.id)">
+            Remove
+          </button>
+
+        </div>
+
+
+        <p
+          class="empty-message"
+          *ngIf="savedCards.length === 0">
+          No saved cards yet.
+        </p>
+
+      </div>
+
+
+      <!-- ADD CARD FORM -->
+
+      <div
+        class="payment-form"
+        *ngIf="showCardForm">
+
+        <h3>Add New Card</h3>
+
+        <label>Card Holder Name</label>
+
+        <input
+          type="text"
+          [(ngModel)]="cardHolder"
+          placeholder="Name on card">
+
+        <label>Card Number</label>
+
+        <input
+          type="text"
+          [(ngModel)]="cardNumber"
+          placeholder="Enter card number"
+          maxlength="19"
+          inputmode="numeric">
+
+        <label>Card Type</label>
+
+        <select [(ngModel)]="cardType">
+          <option value="Visa">Visa</option>
+          <option value="Mastercard">Mastercard</option>
+          <option value="RuPay">RuPay</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button
+          class="primary-btn"
+          (click)="saveCard()">
+          Save Card
+        </button>
+
+      </div>
+
+
+      <!-- SAVED UPI -->
+
+      <div class="saved-payment-section">
+
+        <div class="subsection-heading">
+          <h3>Saved UPI</h3>
+
+          <button
+            class="text-btn"
+            (click)="showUpiForm = !showUpiForm">
+            {{ showUpiForm ? 'Close' : '+ Add UPI' }}
+          </button>
+        </div>
+
+
+        <div
+          class="saved-upi"
+          *ngIf="savedUpiId">
+
+          <div class="upi-icon">₹</div>
+
+          <div>
+            <strong>{{ savedUpiId }}</strong>
+            <small>Saved UPI ID</small>
+          </div>
+
+          <button
+            class="remove-btn"
+            (click)="removeUpi()">
+            Remove
+          </button>
+
+        </div>
+
+
+        <p
+          class="empty-message"
+          *ngIf="!savedUpiId">
+          No UPI ID saved.
+        </p>
+
+      </div>
+
+
+      <!-- ADD UPI FORM -->
+
+      <div
+        class="payment-form"
+        *ngIf="showUpiForm">
+
+        <h3>Add UPI ID</h3>
+
+        <label>UPI ID</label>
+
+        <input
+          type="text"
+          [(ngModel)]="upiId"
+          placeholder="example@upi">
+
+        <button
+          class="primary-btn"
+          (click)="saveUpi()">
+          Save UPI
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- MY ACCOUNT -->
+
+    <section class="profile-section">
+
+      <div class="section-heading">
+        <h2>My Account</h2>
+        <p>Your orders and saved items</p>
+      </div>
+
+
+      <!-- ORDERS -->
+
+      <button
+        class="profile-menu-item"
+        (click)="yourOrders()">
+
+        <div class="menu-icon orders-icon">▤</div>
+
+        <div class="menu-content">
+          <h3>Your Orders</h3>
+          <p>View your previous dine-in orders</p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+
+      <!-- COLLECTIONS -->
+
+      <button
+        class="profile-menu-item"
+        (click)="yourCollections()">
+
+        <div class="menu-icon collection-icon">♡</div>
+
+        <div class="menu-content">
+          <h3>Your Collections</h3>
+          <p>View your saved food items</p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+    </section>
+
+
+    <!-- MORE -->
+
+    <section class="profile-section">
+
+      <div class="section-heading">
+        <h2>More</h2>
+        <p>Additional information and preferences</p>
+      </div>
+
+
+      <!-- ABOUT US -->
+
+      <button
+        class="profile-menu-item"
+        (click)="aboutUs()">
+
+        <div class="menu-icon about-icon">ⓘ</div>
+
+        <div class="menu-content">
+          <h3>About Us</h3>
+          <p>Know more about FoodHub</p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+
+      <!-- SETTINGS -->
+
+      <button
+        class="profile-menu-item"
+        (click)="settings()">
+
+        <div class="menu-icon settings-icon">⚙</div>
+
+        <div class="menu-content">
+          <h3>Settings</h3>
+          <p>Manage your account preferences</p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+
+      <!-- LOGOUT -->
+
+      <button
+        class="profile-menu-item logout-item"
+        (click)="logout()">
+
+        <div class="menu-icon logout-icon">↪</div>
+
+        <div class="menu-content">
+          <h3>{{ isLoggedIn ? 'Logout' : 'Login' }}</h3>
+          <p>
+            {{ isLoggedIn ? 'Sign out of your account' : 'Login to your account' }}
+          </p>
+        </div>
+
+        <span class="menu-arrow">›</span>
+
+      </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="profile-footer">
+
+      <div class="footer-brand">
+        <span class="brand-icon">F</span>
+        <strong>FoodHub</strong>
+      </div>
+
+      <p>Made with care for your food experience.</p>
+
+      <small>FoodHub © 2026</small>
+
+    </footer>
+
+  </main>
+
+</div>

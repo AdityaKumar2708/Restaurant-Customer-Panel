@@ -1,0 +1,266 @@
+
+<div class="customer-app">
+
+  <!-- NAVBAR -->
+  <header class="top-nav">
+    <div class="brand">
+      <span class="brand-icon">🍴</span>
+      <span class="brand-name">
+    Food<span class="brand-highlight">Hub</span>
+  </span>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        placeholder="Search dishes, food..."
+        [(ngModel)]="searchText"
+      />
+    </div>
+
+    <div class="nav-actions">
+      <button class="veg-toggle" [class.active]="vegOnly" (click)="vegOnly = !vegOnly">
+        <span class="veg-dot"></span>
+        Veg
+      </button>
+
+      <button class="nav-btn profile-btn" (click)="openProfile()">
+        <span>👤</span>
+        <span>Profile</span>
+      </button>
+
+      <button class="nav-btn qr-btn" (click)="scanTable()">
+        <span>▦</span>
+        <span>Scan Table</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <span class="hero-tag">GOOD FOOD. GOOD MOOD.</span>
+      <h1>Your favourite food,<br />delivered with love.</h1>
+      <p>Freshly prepared. Deliciously served.</p>
+      <button class="hero-cta" (click)="openMenu()">
+        Explore Menu <span>→</span>
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700"
+        alt="Delicious food"
+      />
+    </div>
+
+    <div class="hero-decoration"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section category-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EXPLORE</span>
+        <h2>What are you craving?</h2>
+      </div>
+    </div>
+
+    <div class="category-list">
+      <button
+        class="category-card"
+        *ngFor="let category of categories"
+        [class.selected]="activeCategory === category.name"
+        (click)="selectCategory(category.name)"
+      >
+        <div class="category-image">
+          <img
+            [src]="category.name === 'Pizza'
+              ? 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=200'
+              : category.name === 'Desserts'
+              ? 'https://images.unsplash.com/photo-1551024506-0?w=200'
+              : category.image"
+            [alt]="category.name"
+          />
+        </div>
+        <span>{{ category.name }}</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="section menu-section">
+    <div class="section-heading menu-heading">
+      <div>
+        <span class="eyebrow">OUR MENU</span>
+        <h2>Popular dishes</h2>
+      </div>
+
+      <span class="food-count">{{ filteredFoods.length }} items</span>
+    </div>
+
+    <div class="filter-list">
+      <button
+        *ngFor="let filter of filters"
+        class="filter-chip"
+        [class.active]="activeFilter === filter"
+        (click)="selectFilter(filter)"
+      >
+        <span *ngIf="filter === 'Bestseller'">🔥</span>
+        <span *ngIf="filter === 'Top Rated'">★</span>
+        <span *ngIf="filter === 'Offers'">%</span>
+        {{ filter }}
+      </button>
+    </div>
+
+    <!-- FOOD CARDS -->
+    <div class="food-grid">
+
+      <article class="food-card" *ngFor="let food of filteredFoods">
+
+        <div class="food-image" (click)="openItem(food)">
+          <img [src]="food.image" [alt]="food.name" />
+
+          <span class="food-type" [class.nonveg]="food.type === 'nonveg'">
+            <span class="type-dot"></span>
+          </span>
+
+          <span class="discount-badge" *ngIf="food.originalPrice">
+            {{ ((food.originalPrice - food.price) / food.originalPrice * 100) | number:'1.0-0' }}% OFF
+          </span>
+
+          <button class="save-btn" (click)="toggleSave(food); $event.stopPropagation()">
+            {{ food.saved ? '♥' : '♡' }}
+          </button>
+        </div>
+
+        <div class="food-info">
+          <div class="food-title-row">
+            <h3 (click)="openItem(food)">{{ food.name }}</h3>
+            <span class="rating">★ {{ food.rating }}</span>
+          </div>
+
+          <div class="food-meta">
+            <span>◷ {{ food.prepTime }} min</span>
+            <span *ngIf="food.bestseller" class="bestseller">Bestseller</span>
+          </div>
+
+          <div class="food-bottom">
+            <div class="price-area">
+              <strong>₹{{ food.price }}</strong>
+              <del *ngIf="food.originalPrice">₹{{ food.originalPrice }}</del>
+            </div>
+
+            <button class="add-btn" *ngIf="food.quantity === 0" (click)="addToCart(food)">
+              ADD <span>+</span>
+            </button>
+
+            <div class="quantity-control" *ngIf="food.quantity > 0">
+              <button (click)="removeFromCart(food)">−</button>
+              <span>{{ food.quantity }}</span>
+              <button (click)="addToCart(food)">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" *ngIf="filteredFoods.length === 0">
+      <div>🍽️</div>
+      <h3>No dishes found</h3>
+      <p>Try changing your search or filters.</p>
+      <button (click)="searchText = ''; activeCategory = 'All'; activeFilter = 'All'">
+        Clear Filters
+      </button>
+    </div>
+  </section>
+
+  <!-- ITEM DETAILS MODAL -->
+  <div class="modal-overlay" *ngIf="showItemDetails" (click)="closeItem()">
+
+    <div class="item-modal" *ngIf="selectedItem" (click)="$event.stopPropagation()">
+
+      <button class="modal-close" (click)="closeItem()">×</button>
+
+      <div class="modal-image">
+        <img [src]="selectedItem.image" [alt]="selectedItem.name" />
+      </div>
+
+      <div class="modal-content">
+
+        <div class="modal-title-row">
+          <div>
+            <span class="food-type modal-type" [class.nonveg]="selectedItem.type === 'nonveg'">
+              <span class="type-dot"></span>
+            </span>
+            <h2>{{ selectedItem.name }}</h2>
+          </div>
+
+          <span class="rating">★ {{ selectedItem.rating }}</span>
+        </div>
+
+        <div class="modal-meta">
+          <span>◷ {{ selectedItem.prepTime }} min preparation</span>
+          <span class="discount-text" *ngIf="selectedItem.originalPrice">
+            {{ discountPercent }}% OFF
+          </span>
+        </div>
+
+        <p class="item-description">{{ selectedItem.description }}</p>
+
+        <div class="ingredients">
+          <h4>What's inside</h4>
+          <div class="ingredient-list">
+            <span *ngFor="let ingredient of selectedItem.ingredients">
+              {{ ingredient }}
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="price-area">
+            <strong>₹{{ selectedItem.price }}</strong>
+            <del *ngIf="selectedItem.originalPrice">₹{{ selectedItem.originalPrice }}</del>
+          </div>
+
+          <button
+            class="modal-add-btn"
+            (click)="addToCart(selectedItem); closeItem()"
+          >
+            Add to Cart +
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FLOATING CART -->
+  <button class="floating-cart" *ngIf="cartCount > 0" (click)="openCart()">
+    <div class="cart-icon">🛒</div>
+
+    <div class="cart-text">
+      <span>{{ cartCount }} items</span>
+      <strong>₹{{ cartTotal }}</strong>
+    </div>
+
+    <span class="cart-arrow">View Cart →</span>
+  </button>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" *ngIf="showScrollTop" (click)="scrollToTop()">
+    ↑
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="customer-footer">
+    <div class="footer-brand">Food<span>Hub</span></div>
+    <p>Good food, great moments.</p>
+    <span>© 2026 FoodHub. All rights reserved.</span>
+  </footer>
+
+</div>
